@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Ogaranya | USSD Payments</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header-content">
+      <a class="brand" href="#top" aria-label="Ogaranya home">
+        <img id="brand-image" src="https://res.cloudinary.com/duxajkrou/image/upload/v1795127187/images-6.jpg" alt="Ogaranya logo" referrerpolicy="no-referrer">
+        <span class="brand-name">Ogaranya<span class="brand-sub">USSD payments</span></span>
+      </a>
+      <nav aria-label="Main menu">
+        <a href="#ussd">USSD</a>
+        <a href="#orders-section">Orders</a>
+        <a href="/docs" target="_blank" rel="noopener noreferrer">API docs</a>
+      </nav>
+      <span class="environment">Local test</span>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <div class="page-intro">
+      <div>
+        <p class="context">Order and payment management</p>
+        <h1>USSD checkout</h1>
+        <p>Place an order from the phone menu, review the payment reference and update the order when a payment event arrives.</p>
+      </div>
+      <a class="intro-link" href="#ussd">Go to USSD menu</a>
+    </div>
+
+    <section id="ussd" aria-labelledby="ussd-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="ussd-heading">Customer menu</h2>
+          <p>Use the menu below to place an order or check an existing one.</p>
+        </div>
+        <p class="aside-note">Test number: +234 801 234 5678</p>
+      </div>
+      <div class="columns">
+        <div class="terminal-card">
+          <div class="terminal-toolbar"><span>USSD session</span><span id="session-state">Starting</span></div>
+          <div class="phone-screen">
+            <pre id="ussd-output" class="ussd-output" aria-live="polite">Connecting...</pre>
+            <div class="phone-actions">
+              <label class="sr-only" for="ussd-input">Enter menu option</label>
+              <input id="ussd-input" type="text" autocomplete="off" placeholder="Menu option">
+              <button id="ussd-send" type="button">Send</button>
+            </div>
+          </div>
+          <div class="terminal-footer"><p id="ussd-help">9 for main menu (00 when entering a quantity). 0 to exit.</p><button class="outline" id="ussd-start" type="button">New session</button></div>
+        </div>
+        <aside class="workflow-card">
+          <h3>Order process</h3>
+          <ol class="steps">
+            <li><b>Choose your products</b><span>Add products and quantities to one basket.</span></li>
+            <li><b>Confirm the basket</b><span>Review the total and create one order and payment reference.</span></li>
+            <li><b>Await payment</b><span>The payment stays pending until a valid callback is received.</span></li>
+            <li><b>Update the record</b><span>Payment results update the order and queue notifications.</span></li>
+          </ol>
+          <div class="workflow-note"><b>Payment mode</b><span>Test environment. No actual money is collected.</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="orders-section" class="orders-section" aria-labelledby="orders-heading">
+      <div class="section-heading">
+        <div><h2 id="orders-heading">Orders and payments</h2><p>Check payment status, run test callbacks and review failed transactions.</p></div>
+      </div>
+      <div class="panel">
+        <div class="admin-auth">
+          <label for="admin-key">Admin key</label>
+          <input type="password" id="admin-key" autocomplete="off" spellcheck="false" placeholder="Paste ADMIN_API_KEY from .env">
+          <button id="load-data" type="button">Load orders</button>
+        </div>
+        <p id="admin-alert" class="feedback" aria-live="polite">Enter your key to view order records.</p>
+        <div class="metrics" aria-label="Order totals">
+          <div><span>Total orders</span><strong id="metric-total">0</strong></div>
+          <div><span>Paid</span><strong id="metric-paid">0</strong></div>
+          <div><span>Pending</span><strong id="metric-pending">0</strong></div>
+          <div><span>Payment issues</span><strong id="metric-errors">0</strong></div>
+        </div>
+        <div class="data-heading"><h3>Transactions</h3><span>Test payments only. A paid order cannot be marked failed.</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Order / payment reference</th><th>Product</th><th>Amount</th><th>Payment status</th><th>Test payment</th></tr></thead>
+            <tbody id="orders"><tr><td colspan="5" class="empty">Enter the admin key and click Load orders.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="lower-panels">
+          <section><h3>Messages</h3><p>Customer and merchant messages waiting to be sent by a messaging service.</p><div id="outbox" class="mini-feed">Load orders to see messages.</div></section>
+          <section><h3>Payment issues</h3><p>Failed transactions that need review. A later successful payment will close the issue.</p><div id="exceptions" class="mini-feed">Load orders to see payment issues.</div></section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>Ogaranya · USSD checkout</span><span>Orders, payments and notifications</span></footer>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
